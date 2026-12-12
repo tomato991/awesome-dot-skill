@@ -118,3 +118,12 @@ make release-check
 ## 7. 许可证
 
 采用 [Apache-2.0](LICENSE)。
+
+## 多仓库用法
+
+```bash
+tomatoctl dispatch <repo> <task>
+tomatoctl receive  <repo> <task>
+tomatoctl verify   <repo> <task>
+tomatoctl publish  <repo> <task> --apply --confirm <sha>
+```
