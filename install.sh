@@ -2,19 +2,19 @@
 # agent-workflow-kit installer — POSIX sh, no sudo, idempotent.
 #
 # One line (macOS / Linux / WSL / Git Bash):
-#   curl -fsSL https://raw.githubusercontent.com/OWNER/agent-workflow-kit/v0.1.0/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/tomato991/agent-workflow-kit/v0.1.0/install.sh | sh
 #
 # Options (env or flags):
 #   --prefix DIR     install root        (default: $HOME/.local/share/agent-workflow-kit)
 #   --bin DIR        wrapper dir         (default: $HOME/.local/bin)
 #   --version TAG    release tag         (default: v0.1.0)
-#   --repo SLUG      owner/repo          (default: OWNER/agent-workflow-kit)
+#   --repo SLUG      owner/repo          (default: tomato991/agent-workflow-kit)
 #   --from PATH|URL  install from a local dir or a tarball URL
 #   --uninstall      remove wrappers and install root
 #   --dry-run        print actions only
 set -eu
 
-REPO_SLUG="${AWFK_REPO:-OWNER/agent-workflow-kit}"
+REPO_SLUG="${AWFK_REPO:-tomato991/agent-workflow-kit}"
 VERSION="${AWFK_VERSION:-v0.1.0}"
 PREFIX="${AWFK_PREFIX:-$HOME/.local/share/agent-workflow-kit}"
 BIN="${AWFK_BIN:-$HOME/.local/bin}"

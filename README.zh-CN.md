@@ -15,13 +15,13 @@
 **macOS / Linux / WSL / Git Bash**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/OWNER/agent-workflow-kit/v0.1.0/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/tomato991/agent-workflow-kit/v0.1.0/install.sh | sh
 ```
 
 **Windows（PowerShell 5+）**
 
 ```powershell
-irm 'https://raw.githubusercontent.com/OWNER/agent-workflow-kit/v0.1.0/install.ps1' | iex
+irm 'https://raw.githubusercontent.com/tomato991/agent-workflow-kit/v0.1.0/install.ps1' | iex
 ```
 
 POSIX shell 安装器支持 `--prefix`、`--bin`、`--version`、`--repo`、`--from`、`--uninstall` 和 `--dry-run`。它不使用 `sudo`，不改 `PATH` 或 shell 配置，不自动安装依赖，不登录，也不创建密钥。

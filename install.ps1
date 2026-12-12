@@ -1,11 +1,11 @@
 # agent-workflow-kit installer for Windows (PowerShell 5+).
-#   irm https://raw.githubusercontent.com/OWNER/agent-workflow-kit/v0.1.0/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/tomato991/agent-workflow-kit/v0.1.0/install.ps1 | iex
 #
 # Installs into $env:LOCALAPPDATA\agent-workflow-kit and wrappers into the same
 # folder; no admin rights, no PATH rewrite, idempotent.
 param(
   [string]$Version = $(if ($env:AWFK_VERSION) { $env:AWFK_VERSION } else { "v0.1.0" }),
-  [string]$Repo = $(if ($env:AWFK_REPO) { $env:AWFK_REPO } else { "OWNER/agent-workflow-kit" }),
+  [string]$Repo = $(if ($env:AWFK_REPO) { $env:AWFK_REPO } else { "tomato991/agent-workflow-kit" }),
   [string]$Prefix = $(if ($env:AWFK_PREFIX) { $env:AWFK_PREFIX } else { Join-Path $env:LOCALAPPDATA "agent-workflow-kit" }),
   [string]$From = "",
   [switch]$Uninstall,
