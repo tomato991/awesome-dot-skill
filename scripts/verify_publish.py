@@ -89,15 +89,34 @@ TRUSTED_RUNNER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "trust
 
 
 def expected_tests(repo: str, base_ref: str) -> List[str]:
-    """从主库基线里取出「预期测试清单」（可信来源，不是分支自报）。"""
+    """Expected test list taken from the base ref (trusted source, not the branch).
+
+    Handles both unittest TestCase methods (``Class.test_x``) and module-level
+    pytest-style functions (``test_x``).
+    """
     files = sh(["git", "ls-tree", "-r", "--name-only", base_ref], repo).stdout.splitlines()
     names: List[str] = []
     for f in [x for x in files if x.startswith("tests/") and x.endswith(".py")]:
         body = sh(["git", "show", f"{base_ref}:{f}"], repo).stdout
-        for line in body.splitlines():
-            st = line.strip()
-            if st.startswith("def test_"):
-                names.append(st.split("(")[0].replace("def ", ""))
+        current_class = None
+        for raw in body.splitlines():
+            line = raw.rstrip()
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            stripped = line.lstrip()
+            indent = len(line) - len(stripped)
+            if stripped.startswith("class ") and "(" in stripped:
+                current_class = stripped.split()[1].split("(")[0]
+                continue
+            if stripped.startswith("def test_"):
+                name = stripped.split("(")[0].replace("def ", "")
+                if indent == 0:
+                    current_class = None  # module-level function
+                    names.append(name)
+                elif current_class:
+                    names.append(f"{current_class}.{name}")
+                else:
+                    names.append(name)
     return sorted(set(names))
 
 
