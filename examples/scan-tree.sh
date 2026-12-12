@@ -12,7 +12,11 @@ scan() {
   fi
 }
 scan '/Users/[a-z]+' 'absolute user paths'
-scan 'markus|whaledynamic|tomato991' 'internal names'
+# 内部名（公司/个人真实身份）必须为零。
+scan 'markus|whaledynamic' 'internal names'
+# 公开 GitHub owner 是有意出现的（每条安装命令都要带它），单独扫描：
+# 只在「非 slug 上下文」出现才算泄漏，避免把正常安装命令误判为泄密。
+scan 'tomato991(?![/-])' 'public owner outside slug context'
 scan 'ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}' 'tokens'
 scan 'BEGIN (OPENSSH|RSA) PRIVATE KEY' 'private keys'
 scan 'chatgpt\.com/dots|libfile_' 'conversation / library ids'
