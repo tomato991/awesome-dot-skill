@@ -1,4 +1,4 @@
-# dot-git-claim-to-merge
+# awesome-dot-skill
 
 **English** · [简体中文](README.zh-CN.md)
 
@@ -17,13 +17,13 @@ These one-line installers execute downloaded code; review the installer at the p
 **macOS / Linux / WSL / Git Bash**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/tomato991/dot-git-claim-to-merge/v0.1.2/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/tomato991/awesome-dot-skill/v0.1.2/install.sh | sh
 ```
 
 **Windows (PowerShell 5+)**
 
 ```powershell
-irm 'https://raw.githubusercontent.com/tomato991/dot-git-claim-to-merge/v0.1.2/install.ps1' | iex
+irm 'https://raw.githubusercontent.com/tomato991/awesome-dot-skill/v0.1.2/install.ps1' | iex
 ```
 
 The POSIX shell installer supports `--prefix`, `--bin`, `--version`, `--repo`, `--from`, `--uninstall`, and `--dry-run`. It never uses `sudo`, never edits `PATH` or shell profiles, never installs dependencies, never logs in, and never creates keys.

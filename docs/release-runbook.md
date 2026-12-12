@@ -23,9 +23,9 @@ git push origin v0.1.2
 
 ```bash
 tmp=$(mktemp -d)
-curl -fsSL https://codeload.github.com/tomato991/dot-git-claim-to-merge/tar.gz/refs/tags/v0.1.2 -o "$tmp/src.tar.gz"
+curl -fsSL https://codeload.github.com/tomato991/awesome-dot-skill/tar.gz/refs/tags/v0.1.2 -o "$tmp/src.tar.gz"
 tar -xzf "$tmp/src.tar.gz" -C "$tmp"
-(cd "$tmp"/dot-git-claim-to-merge-0.1.2 && make check)
+(cd "$tmp"/awesome-dot-skill-0.1.3 && make check)
 ```
 
 ## Verify the one-line installer from a clean home

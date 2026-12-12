@@ -3,6 +3,19 @@
 All notable changes to this project are documented here. This project follows
 [Semantic Versioning](https://semver.org/) once it reaches 1.0.
 
+## v0.1.3 — Preview
+
+- Rename the repository to `awesome-dot-skill` — the direct name for what this is:
+  the skill set that lets agents **claim Git work from Dot, verify it, and merge
+  only after human approval**.
+- Installers, bilingual README, release runbook and project links point at the new slug.
+- Unchanged on purpose: package name `agent-workflow-kit`, install root
+  `~/.local/share/agent-workflow-kit`, cache `~/.cache/agent-workflow-kit`,
+  `AWFK_*` env vars and the existing claim namespace. Renaming runtime paths would
+  break every existing install.
+- Supersedes the two earlier renames (`agent-workflow-kit` → `git-agent-publish-gate`
+  → `dot-git-claim-to-merge`). Both old names redirect here.
+
 ## v0.1.2 — Preview
 
 - Rename the repository to `dot-git-claim-to-merge` and update both installers,
