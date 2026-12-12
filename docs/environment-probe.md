@@ -16,3 +16,7 @@ For a one-time HTTPS push, prefer a fine-grained personal access token limited t
 Keep the token out of the remote URL, command arguments, shell history, and logs. Enter it only at Git's hidden password prompt in a trusted terminal, with credential helpers disabled. After approval, push only to a review branch; delete the token in GitHub immediately after the attempt.
 
 No push or authentication was performed during this probe.
+
+## Patch relay submission
+
+This update was committed locally for delivery as a Git patch over HTTPS to the repository owner's relay. The relay applies the patch, runs tests, and pushes to a review branch. The cloud computer does not push directly to GitHub; the relay receipt is the evidence for whether the branch was pushed.
