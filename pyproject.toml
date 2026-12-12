@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-workflow-kit"
+version = "0.1.0"
+description = "Local-first tooling for parallel Git work, verifiable artifacts, and human-approved publishing."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "Apache-2.0" }
+authors = [{ name = "agent-workflow-kit contributors" }]
+keywords = ["ai-agents", "git-workflow", "worktrees", "artifact-verification", "release-engineering", "local-first"]
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Version Control :: Git",
+]
+
+[project.urls]
+Homepage = "https://github.com/OWNER/agent-workflow-kit"
+Issues = "https://github.com/OWNER/agent-workflow-kit/issues"
+
+[tool.setuptools]
+py-modules = []

@@ -1,0 +1,34 @@
+name: offline
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: offline checks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: git identity for demo repos
+        run: |
+          git config --global user.name "ci"
+          git config --global user.email "ci@example.com"
+      - name: unit tests
+        run: python -m unittest discover -s tests -t tests -v
+        shell: bash
+      - name: demo (POSIX)
+        if: runner.os != 'Windows'
+        run: sh examples/local-bare-demo.sh
+      - name: redaction scan
+        if: runner.os != 'Windows'
+        run: sh examples/scan-tree.sh

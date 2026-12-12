@@ -1,0 +1,26 @@
+# Copy to ~/.config/agent-workflow-kit/config.toml and edit.
+[repo]
+# staging is the only remote agents may write to
+staging = "git@github.com:OWNER/REPO-staging.git"
+# main is written only by the publisher
+main = "https://github.com/OWNER/REPO.git"
+
+[claim]
+ref_prefix = "refs/heads/claims/issue-"
+ttl_minutes = 360
+branch_scheme = "agent/{batch}/{task}-{agent}"
+
+[verify]
+base_ref = "origin/main"
+isolate = true
+sandbox = false          # macOS only (sandbox-exec)
+expected_tests_from = "origin/main"
+
+[publish]
+require_human_confirm = true   # --confirm <target sha>
+remote_ci = "unknown"          # unknown | running | not-running
+
+[cleanup]
+temp_ttl_hours = 24
+diagnostics_ttl_days = 7
+grace_hours = 24
