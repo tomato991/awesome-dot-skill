@@ -1,4 +1,4 @@
-# agent-workflow-kit
+# git-agent-publish-gate
 
 **English** · [简体中文](README.zh-CN.md)
 
@@ -15,13 +15,13 @@ Replace `OWNER` with the GitHub owner of this repository. These one-line install
 **macOS / Linux / WSL / Git Bash**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/tomato991/agent-workflow-kit/v0.1.0/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/tomato991/git-agent-publish-gate/v0.1.0/install.sh | sh
 ```
 
 **Windows (PowerShell 5+)**
 
 ```powershell
-irm 'https://raw.githubusercontent.com/tomato991/agent-workflow-kit/v0.1.0/install.ps1' | iex
+irm 'https://raw.githubusercontent.com/tomato991/git-agent-publish-gate/v0.1.0/install.ps1' | iex
 ```
 
 The POSIX shell installer supports `--prefix`, `--bin`, `--version`, `--repo`, `--from`, `--uninstall`, and `--dry-run`. It never uses `sudo`, never edits `PATH` or shell profiles, never installs dependencies, never logs in, and never creates keys.

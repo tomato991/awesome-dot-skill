@@ -23,9 +23,9 @@ git push origin v0.1.0
 
 ```bash
 tmp=$(mktemp -d)
-curl -fsSL https://codeload.github.com/OWNER/agent-workflow-kit/tar.gz/refs/tags/v0.1.0 -o "$tmp/src.tar.gz"
+curl -fsSL https://codeload.github.com/OWNER/git-agent-publish-gate/tar.gz/refs/tags/v0.1.0 -o "$tmp/src.tar.gz"
 tar -xzf "$tmp/src.tar.gz" -C "$tmp"
-(cd "$tmp"/agent-workflow-kit-0.1.0 && make check)
+(cd "$tmp"/git-agent-publish-gate-0.1.0 && make check)
 ```
 
 ## Verify the one-line installer from a clean home
