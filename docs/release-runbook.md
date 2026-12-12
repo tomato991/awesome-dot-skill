@@ -15,15 +15,15 @@ not silence the scan.
 ## Tagging
 
 ```bash
-git tag -a v0.1.2 -m "v0.1.2 (Preview)"
-git push origin v0.1.2
+git tag -a "$TAG" -m "$TAG (Preview)"
+git push origin "$TAG"
 ```
 
 ## Verify the artifact you publish
 
 ```bash
 tmp=$(mktemp -d)
-curl -fsSL https://codeload.github.com/tomato991/awesome-dot-skill/tar.gz/refs/tags/v0.1.2 -o "$tmp/src.tar.gz"
+curl -fsSL https://codeload.github.com/tomato991/awesome-dot-skill/tar.gz/refs/tags/$TAG -o "$tmp/src.tar.gz"
 tar -xzf "$tmp/src.tar.gz" -C "$tmp"
 (cd "$tmp"/awesome-dot-skill-0.1.3 && make check)
 ```

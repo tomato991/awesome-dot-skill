@@ -2,7 +2,9 @@
 
 [English](README.md) · **简体中文**
 
-`v0.1.2` · 预览版 · Apache-2.0
+`v0.1.3` · 预览版 · Apache-2.0
+
+**技能入口**：[`SKILL.md`](SKILL.md) — 什么时候认领、发布前必须满足什么。
 
 认领 Git 任务，验证每次改动，经人工批准后再合并。
 
@@ -17,13 +19,13 @@
 **macOS / Linux / WSL / Git Bash**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/tomato991/awesome-dot-skill/v0.1.2/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/tomato991/awesome-dot-skill/v0.1.3/install.sh | sh
 ```
 
 **Windows（PowerShell 5+）**
 
 ```powershell
-irm 'https://raw.githubusercontent.com/tomato991/awesome-dot-skill/v0.1.2/install.ps1' | iex
+irm 'https://raw.githubusercontent.com/tomato991/awesome-dot-skill/v0.1.3/install.ps1' | iex
 ```
 
 POSIX shell 安装器支持 `--prefix`、`--bin`、`--version`、`--repo`、`--from`、`--uninstall` 和 `--dry-run`。它不使用 `sudo`，不改 `PATH` 或 shell 配置，不自动安装依赖，不登录，也不创建密钥。
