@@ -3,6 +3,12 @@
 All notable changes to this project are documented here. This project follows
 [Semantic Versioning](https://semver.org/) once it reaches 1.0.
 
+## v0.1.2 — Preview
+
+- Rename the repository to `dot-git-claim-to-merge` and update both installers,
+  documentation, and project links. The package name, install and cache paths,
+  `awfk-*` commands, and `AWFK_*` settings are unchanged.
+
 ## v0.1.0 — Preview
 
 First public preview. Interfaces and receipt formats may change before 1.0.

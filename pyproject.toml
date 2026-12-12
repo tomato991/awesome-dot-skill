@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-workflow-kit"
-version = "0.1.0"
-description = "Local-first tooling for parallel Git work, verifiable artifacts, and human-approved publishing."
+version = "0.1.2"
+description = "Claim Git tasks, verify each change, and merge only with human approval."
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "Apache-2.0" }
@@ -19,8 +19,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/OWNER/git-agent-publish-gate"
-Issues = "https://github.com/OWNER/git-agent-publish-gate/issues"
+Homepage = "https://github.com/tomato991/dot-git-claim-to-merge"
+Issues = "https://github.com/tomato991/dot-git-claim-to-merge/issues"
 
 [tool.setuptools]
 py-modules = []

@@ -1,11 +1,11 @@
-# git-agent-publish-gate installer for Windows (PowerShell 5+).
-#   irm https://raw.githubusercontent.com/tomato991/git-agent-publish-gate/v0.1.0/install.ps1 | iex
+# dot-git-claim-to-merge installer for Windows (PowerShell 5+).
+#   irm https://raw.githubusercontent.com/tomato991/dot-git-claim-to-merge/v0.1.2/install.ps1 | iex
 #
 # Installs into $env:LOCALAPPDATA\agent-workflow-kit and wrappers into the same
 # folder; no admin rights, no PATH rewrite, idempotent.
 param(
-  [string]$Version = $(if ($env:AWFK_VERSION) { $env:AWFK_VERSION } else { "v0.1.0" }),
-  [string]$Repo = $(if ($env:AWFK_REPO) { $env:AWFK_REPO } else { "tomato991/git-agent-publish-gate" }),
+  [string]$Version = $(if ($env:AWFK_VERSION) { $env:AWFK_VERSION } else { "v0.1.2" }),
+  [string]$Repo = $(if ($env:AWFK_REPO) { $env:AWFK_REPO } else { "tomato991/dot-git-claim-to-merge" }),
   [string]$Prefix = $(if ($env:AWFK_PREFIX) { $env:AWFK_PREFIX } else { Join-Path $env:LOCALAPPDATA "agent-workflow-kit" }),
   [string]$From = "",
   [switch]$Uninstall,
@@ -34,7 +34,7 @@ foreach ($c in @("python", "python3", "py")) {
 }
 if (-not $py) { Fail "Python 3.8+ not found (winget install Python.Python.3.12)" }
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Fail "git not found (winget install Git.Git)" }
-Say "git-agent-publish-gate - windows - python=$py - version=$Version"
+Say "dot-git-claim-to-merge - windows - python=$py - version=$Version"
 
 $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("awfk-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tmp | Out-Null
@@ -49,7 +49,7 @@ try {
         Invoke-WebRequest $From -OutFile $tar
         tar -xzf $tar -C $tmp
       }
-      $srcDir = Get-ChildItem $tmp -Directory | Where-Object { $_.Name -like "*git-agent-publish-gate*" } | Select-Object -First 1
+      $srcDir = Get-ChildItem $tmp -Directory | Where-Object { $_.Name -like "*dot-git-claim-to-merge*" } | Select-Object -First 1
       if ($srcDir) { $srcDir = $srcDir.FullName }
     } else { $srcDir = $From }
   } elseif (Test-Path (Join-Path (Get-Location) "scripts")) {
@@ -60,7 +60,7 @@ try {
     Say "downloading $url"
     Invoke-WebRequest $url -OutFile $zip
     Expand-Archive $zip -DestinationPath $tmp
-    $srcDir = (Get-ChildItem $tmp -Directory | Where-Object { $_.Name -like "*git-agent-publish-gate*" } | Select-Object -First 1).FullName
+    $srcDir = (Get-ChildItem $tmp -Directory | Where-Object { $_.Name -like "*dot-git-claim-to-merge*" } | Select-Object -First 1).FullName
   }
   if (-not $srcDir) { Fail "source tree not found" }
 

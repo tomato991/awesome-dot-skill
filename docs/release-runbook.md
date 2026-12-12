@@ -15,17 +15,17 @@ not silence the scan.
 ## Tagging
 
 ```bash
-git tag -a v0.1.0 -m "v0.1.0 (Preview)"
-git push origin v0.1.0
+git tag -a v0.1.2 -m "v0.1.2 (Preview)"
+git push origin v0.1.2
 ```
 
 ## Verify the artifact you publish
 
 ```bash
 tmp=$(mktemp -d)
-curl -fsSL https://codeload.github.com/OWNER/git-agent-publish-gate/tar.gz/refs/tags/v0.1.0 -o "$tmp/src.tar.gz"
+curl -fsSL https://codeload.github.com/tomato991/dot-git-claim-to-merge/tar.gz/refs/tags/v0.1.2 -o "$tmp/src.tar.gz"
 tar -xzf "$tmp/src.tar.gz" -C "$tmp"
-(cd "$tmp"/git-agent-publish-gate-0.1.0 && make check)
+(cd "$tmp"/dot-git-claim-to-merge-0.1.2 && make check)
 ```
 
 ## Verify the one-line installer from a clean home

@@ -1,27 +1,29 @@
-# git-agent-publish-gate
+# dot-git-claim-to-merge
 
 **English** · [简体中文](README.zh-CN.md)
 
-`v0.1.0` · Preview · Apache-2.0
+`v0.1.2` · Preview · Apache-2.0
 
-Local-first tooling for parallel Git work, verifiable artifacts, and human-approved publishing.
+Claim Git tasks, verify each change, and merge only with human approval.
 
 ---
 
 ## 1. Install
 
-Replace `OWNER` with the GitHub owner of this repository. These one-line installers execute downloaded code; review the installer at the pinned tag first, or run it from a checkout you trust.
+The repository name has changed. The `agent-workflow-kit` package, install and cache paths, `awfk-*` commands, and `AWFK_*` settings stay the same.
+
+These one-line installers execute downloaded code; review the installer at the pinned tag first, or run it from a checkout you trust.
 
 **macOS / Linux / WSL / Git Bash**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/tomato991/git-agent-publish-gate/v0.1.0/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/tomato991/dot-git-claim-to-merge/v0.1.2/install.sh | sh
 ```
 
 **Windows (PowerShell 5+)**
 
 ```powershell
-irm 'https://raw.githubusercontent.com/tomato991/git-agent-publish-gate/v0.1.0/install.ps1' | iex
+irm 'https://raw.githubusercontent.com/tomato991/dot-git-claim-to-merge/v0.1.2/install.ps1' | iex
 ```
 
 The POSIX shell installer supports `--prefix`, `--bin`, `--version`, `--repo`, `--from`, `--uninstall`, and `--dry-run`. It never uses `sudo`, never edits `PATH` or shell profiles, never installs dependencies, never logs in, and never creates keys.

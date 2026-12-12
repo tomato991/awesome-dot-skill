@@ -1,27 +1,29 @@
-# git-agent-publish-gate
+# dot-git-claim-to-merge
 
 [English](README.md) · **简体中文**
 
-`v0.1.0` · 预览版 · Apache-2.0
+`v0.1.2` · 预览版 · Apache-2.0
 
-一套本地优先的工具，用于多 agent 并行开发、产物校验和人工批准后发布。
+认领 Git 任务，验证每次改动，经人工批准后再合并。
 
 ---
 
 ## 1. 安装
 
-将 `OWNER` 替换为本仓库的 GitHub 所有者。下面的一行命令会执行下载的代码；建议先审阅指定 tag 中的安装脚本，或在可信的本地检出中运行。
+仓库已改名。软件包名 `agent-workflow-kit`、安装和缓存路径、`awfk-*` 命令及 `AWFK_*` 环境变量均保持不变。
+
+下面的一行命令会执行下载的代码；建议先审阅指定 tag 中的安装脚本，或在可信的本地检出中运行。
 
 **macOS / Linux / WSL / Git Bash**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/tomato991/git-agent-publish-gate/v0.1.0/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/tomato991/dot-git-claim-to-merge/v0.1.2/install.sh | sh
 ```
 
 **Windows（PowerShell 5+）**
 
 ```powershell
-irm 'https://raw.githubusercontent.com/tomato991/git-agent-publish-gate/v0.1.0/install.ps1' | iex
+irm 'https://raw.githubusercontent.com/tomato991/dot-git-claim-to-merge/v0.1.2/install.ps1' | iex
 ```
 
 POSIX shell 安装器支持 `--prefix`、`--bin`、`--version`、`--repo`、`--from`、`--uninstall` 和 `--dry-run`。它不使用 `sudo`，不改 `PATH` 或 shell 配置，不自动安装依赖，不登录，也不创建密钥。

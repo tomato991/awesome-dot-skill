@@ -1,21 +1,21 @@
 #!/bin/sh
-# git-agent-publish-gate installer — POSIX sh, no sudo, idempotent.
+# dot-git-claim-to-merge installer — POSIX sh, no sudo, idempotent.
 #
 # One line (macOS / Linux / WSL / Git Bash):
-#   curl -fsSL https://raw.githubusercontent.com/tomato991/git-agent-publish-gate/v0.1.0/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/tomato991/dot-git-claim-to-merge/v0.1.2/install.sh | sh
 #
 # Options (env or flags):
 #   --prefix DIR     install root        (default: $HOME/.local/share/agent-workflow-kit)
 #   --bin DIR        wrapper dir         (default: $HOME/.local/bin)
-#   --version TAG    release tag         (default: v0.1.0)
-#   --repo SLUG      owner/repo          (default: tomato991/git-agent-publish-gate)
+#   --version TAG    release tag         (default: v0.1.2)
+#   --repo SLUG      owner/repo          (default: tomato991/dot-git-claim-to-merge)
 #   --from PATH|URL  install from a local dir or a tarball URL
 #   --uninstall      remove wrappers and install root
 #   --dry-run        print actions only
 set -eu
 
-REPO_SLUG="${AWFK_REPO:-tomato991/git-agent-publish-gate}"
-VERSION="${AWFK_VERSION:-v0.1.0}"
+REPO_SLUG="${AWFK_REPO:-tomato991/dot-git-claim-to-merge}"
+VERSION="${AWFK_VERSION:-v0.1.2}"
 PREFIX="${AWFK_PREFIX:-$HOME/.local/share/agent-workflow-kit}"
 BIN="${AWFK_BIN:-$HOME/.local/bin}"
 FROM=""
@@ -60,7 +60,7 @@ done
 command -v git >/dev/null 2>&1 || die "git not found"
 
 OS="$(uname -s 2>/dev/null || echo unknown)"
-say "git-agent-publish-gate • os=$OS • python=$PY • version=$VERSION"
+say "dot-git-claim-to-merge • os=$OS • python=$PY • version=$VERSION"
 
 # ---------- fetch ----------
 TMP="$(mktemp -d 2>/dev/null || mktemp -d -t awfk)"
@@ -75,7 +75,7 @@ if [ -n "$FROM" ]; then
       elif command -v wget >/dev/null 2>&1; then wget -qO "$TMP/src.tar.gz" "$FROM"
       else die "need curl or wget to download $FROM"; fi
       run tar -xzf "$TMP/src.tar.gz" -C "$TMP"
-      SRC="$(find "$TMP" -maxdepth 1 -type d -name '*git-agent-publish-gate*' | head -n 1)"
+      SRC="$(find "$TMP" -maxdepth 1 -type d -name '*dot-git-claim-to-merge*' | head -n 1)"
       ;;
     *) SRC="$FROM" ;;
   esac
@@ -88,7 +88,7 @@ else
   elif command -v wget >/dev/null 2>&1; then wget -qO "$TMP/src.tar.gz" "$URL"
   else die "need curl or wget"; fi
   run tar -xzf "$TMP/src.tar.gz" -C "$TMP"
-  SRC="$(find "$TMP" -maxdepth 1 -type d -name '*git-agent-publish-gate*' | head -n 1)"
+  SRC="$(find "$TMP" -maxdepth 1 -type d -name '*dot-git-claim-to-merge*' | head -n 1)"
 fi
 [ -n "$SRC" ] && [ -d "$SRC" ] || die "source tree not found"
 
