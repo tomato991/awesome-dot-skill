@@ -78,7 +78,7 @@ Each wrapper prints JSON; treat a non-zero exit as "stop and report", not "retry
 ## Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/tomato991/awesome-dot-skill/v0.1.3/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/tomato991/awesome-dot-skill/v0.1.4/install.sh | sh
 ```
 
 Runtime paths (`~/.local/share/agent-workflow-kit`, `~/.cache/agent-workflow-kit`), the

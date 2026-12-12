@@ -2,7 +2,7 @@
 # awesome-dot-skill installer — POSIX sh, no sudo, idempotent.
 #
 # One line (macOS / Linux / WSL / Git Bash):
-#   curl -fsSL https://raw.githubusercontent.com/tomato991/awesome-dot-skill/v0.1.3/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/tomato991/awesome-dot-skill/v0.1.4/install.sh | sh
 #
 # Options (env or flags):
 #   --prefix DIR     install root        (default: $HOME/.local/share/agent-workflow-kit)
@@ -15,7 +15,7 @@
 set -eu
 
 REPO_SLUG="${AWFK_REPO:-tomato991/awesome-dot-skill}"
-AWFK_DEFAULT_VERSION="v0.1.3"
+AWFK_DEFAULT_VERSION="v0.1.4"
 VERSION="${AWFK_VERSION:-$AWFK_DEFAULT_VERSION}"
 PREFIX="${AWFK_PREFIX:-$HOME/.local/share/agent-workflow-kit}"
 BIN="${AWFK_BIN:-$HOME/.local/bin}"

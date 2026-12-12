@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-`v0.1.3` · Preview · Apache-2.0
+`v0.1.4` · Preview · Apache-2.0
 
 **Skill entry**: [`SKILL.md`](SKILL.md) — when to claim, what must be true before publishing.
 
@@ -19,13 +19,13 @@ These one-line installers execute downloaded code; review the installer at the p
 **macOS / Linux / WSL / Git Bash**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/tomato991/awesome-dot-skill/v0.1.3/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/tomato991/awesome-dot-skill/v0.1.4/install.sh | sh
 ```
 
 **Windows (PowerShell 5+)**
 
 ```powershell
-irm 'https://raw.githubusercontent.com/tomato991/awesome-dot-skill/v0.1.3/install.ps1' | iex
+irm 'https://raw.githubusercontent.com/tomato991/awesome-dot-skill/v0.1.4/install.ps1' | iex
 ```
 
 The POSIX shell installer supports `--prefix`, `--bin`, `--version`, `--repo`, `--from`, `--uninstall`, and `--dry-run`. It never uses `sudo`, never edits `PATH` or shell profiles, never installs dependencies, never logs in, and never creates keys.

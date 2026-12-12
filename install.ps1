@@ -1,10 +1,10 @@
 # awesome-dot-skill installer for Windows (PowerShell 5+).
-#   irm https://raw.githubusercontent.com/tomato991/awesome-dot-skill/v0.1.3/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/tomato991/awesome-dot-skill/v0.1.4/install.ps1 | iex
 #
 # Installs into $env:LOCALAPPDATA\agent-workflow-kit and wrappers into the same
 # folder; no admin rights, no PATH rewrite, idempotent.
 param(
-  if (-not $env:AWFK_DEFAULT_VERSION) { $env:AWFK_DEFAULT_VERSION = "v0.1.3" }
+  if (-not $env:AWFK_DEFAULT_VERSION) { $env:AWFK_DEFAULT_VERSION = "v0.1.4" }
   [string]$Version = $(if ($env:AWFK_VERSION) { $env:AWFK_VERSION } else { $env:AWFK_DEFAULT_VERSION }),
   [string]$Repo = $(if ($env:AWFK_REPO) { $env:AWFK_REPO } else { "tomato991/awesome-dot-skill" }),
   [string]$Prefix = $(if ($env:AWFK_PREFIX) { $env:AWFK_PREFIX } else { Join-Path $env:LOCALAPPDATA "agent-workflow-kit" }),
